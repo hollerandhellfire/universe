@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Universe — H&amp;H Studios</title>
+  <style>
+    :root {
+      --bg: #0b0806;
+      --surface: #16110d;
+      --surface-2: #211812;
+      --ink: #f4eadb;
+      --muted: #c2b098;
+      --line: rgba(214, 166, 86, 0.28);
+      --gold: #dfb35c;
+      --brass: #b5833b;
+      --crimson: #7c1d18;
+      --hellfire: #e25822;
+      --ember: #ff9436;
+      --radius: 12px;
+      --max: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color-scheme: dark;
+      background:
+        radial-gradient(960px 440px at 78% -6%, rgba(226, 88, 34, 0.22), transparent 62%),
+        radial-gradient(760px 420px at 18% 0%, rgba(124, 29, 24, 0.28), transparent 58%),
+        var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(11, 8, 6, 0.88);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 66px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--gold);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 3rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .lead {
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 1.06rem;
+      margin: 0 0 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.15rem;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--gold);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover { border-color: var(--gold); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--hellfire), var(--crimson));
+      border-color: rgba(223, 179, 92, 0.45);
+      color: var(--ink);
+    }
+
+    .spoiler-toggle[aria-pressed="true"] {
+      border-color: var(--ember);
+      background: rgba(124, 29, 24, 0.45);
+      color: var(--ink);
+    }
+
+    .hero-crest {
+      margin: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-crest img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Sections */
+    section { padding: 3.15rem 0; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid rgba(214, 166, 86, 0.14);
+      padding-bottom: 0.65rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.42rem;
+      letter-spacing: -0.01em;
+      color: var(--gold);
+    }
+
+    .section-link {
+      font-size: 0.9rem;
+      color: var(--ember);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--surface), #110d0a);
+      border: 1px solid var(--line);
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+
+    .card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .card-seal {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid var(--brass);
+      margin-bottom: 0.25rem;
+    }
+
+    .tag {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(124, 29, 24, 0.42);
+      border: 1px solid rgba(223, 179, 92, 0.3);
+      color: var(--ember);
+    }
+
+    .card h3 { margin: 0; font-size: 1.12rem; color: var(--ink); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    /* Spoiler handling */
+    [data-spoiler="true"] .spoiler-body { display: none; }
+    [data-spoiler="false"] .spoiler-note { display: none; }
+    .spoiler-note {
+      font-size: 0.84rem;
+      color: var(--brass);
+      font-style: italic;
+    }
+
+    /* Crossover banner */
+    .crossover {
+      padding: 1.75rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(226, 88, 34, 0.5);
+      background: linear-gradient(125deg, rgba(124, 29, 24, 0.55), rgba(22, 17, 13, 0.96));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body data-spoiler="true">
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="https://hollerandhellfire.net/">
+        <img src="/assets/hh-emblem-badge.png" alt="H&amp;H Studios emblem" />
+        <span>H&amp;H Studios</span>
+      </a>
+      <nav class="nav-links" aria-label="Universe navigation">
+        <a href="/" aria-current="page">Universe</a>
+        <a href="/sagas">Sagas</a>
+        <a href="/bibles">Bibles</a>
+        <a href="/spin-offs">Spin-Offs</a>
+        <a href="/beyond-creation">Beyond Creation</a>
+        <a href="/archives">Archives</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">universe.hollerandhellfire.net</span>
+          <h1>The Universe</h1>
+          <p class="lead">
+            Master lore hub for the 84-book <em>The Holler</em> saga, <em>Universe Beyond</em>,
+            reference bibles, spin-offs, crossovers, and cataloged archives.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/sagas/theholler">Start: The Holler (84 Books)</a>
+            <a class="btn" href="/archives">Browse Archives</a>
+            <button
+              class="btn spoiler-toggle"
+              type="button"
+              aria-pressed="false"
+              data-spoiler-btn
+            >
+              Spoiler Mode: Safe
+            </button>
+          </div>
+        </div>
+        <figure class="hero-crest">
+          <img src="/assets/hh-banner-corridors.png" alt="Holler and Hellfire — The Corridors Are Open" />
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="sagas-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="sagas-heading">Sagas</h2>
+          <a class="section-link" href="/sagas">All Sagas →</a>
+        </div>
+        <div class="grid">
+          <a class="card" href="/sagas/theholler">
+            <span class="tag">Core · 84 Books</span>
+            <h3>The Holler</h3>
+            <p>Original 84-book saga, arc map, reading orders, and milestone status.</p>
+            <span class="spoiler-note">Spoiler-safe summary active</span>
+            <p class="spoiler-body">Full endgame threads, late-arc turning points, and continuity notes.</p>
+          </a>
+          <a class="card" href="/sagas/universe-beyond">
+            <span class="tag">In Progress</span>
+            <h3>Universe Beyond</h3>
+            <p>Second saga extending outward from <em>The Holler</em> with active development tracking.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="bibles-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="bibles-heading">Reference Bibles</h2>
+          <a class="section-link" href="/bibles">Bibles Hub →</a>
+        </div>
+        <div class="grid">
+          <a class="card" href="/bibles/canon">
+            <img class="card-seal" src="/assets/codex-seal.png" alt="Codex seal" />
+            <span class="tag">Continuity</span>
+            <h3>Canon Bible</h3>
+            <p>Timeline anchors, continuity rules, and revision log.</p>
+          </a>
+          <a class="card" href="/bibles/theology">
+            <img class="card-seal" src="/assets/hh-crest-gold.png" alt="Gold H&amp;H crest" />
+            <span class="tag">Stacks Hub</span>
+            <h3>Theology Bible</h3>
+            <p>Landing page for the Theology Bible, Cosmological Stack, and Ascension &amp; Awareness Stack.</p>
+          </a>
+          <a class="card" href="/bibles/factions">
+            <img class="card-seal" src="/assets/hh-sigil-bone.png" alt="Monochrome H&amp;H sigil" />
+            <span class="tag">Directory</span>
+            <h3>Factions Bibles</h3>
+            <p>Index of every faction and its dedicated bible.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="spinoffs-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="spinoffs-heading">Spin-Offs</h2>
+          <a class="section-link" href="/spin-offs">Spin-Offs Hub →</a>
+        </div>
+        <div class="grid">
+          <a class="card" href="/spin-offs/penitent-road">
+            <span class="tag">Spin-Off</span>
+            <h3>Penitent Road</h3>
+            <p>Dedicated spin-off hub, cast, locations, and entry point.</p>
+          </a>
+          <a class="card" href="/spin-offs/children-of-the-compact">
+            <span class="tag">Spin-Off</span>
+            <h3>Children of the Compact</h3>
+            <p>Oath and pact framing, character threads, and reading order.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="crossover-heading">
+      <div class="wrap">
+        <div class="crossover">
+          <div>
+            <span class="tag">Crossover Campaign</span>
+            <h2 id="crossover-heading" style="margin-top: 0.45rem;">Beyond Creation</h2>
+            <p class="lead" style="margin: 0.35rem 0 0; font-size: 0.96rem;">
+              Cross-saga tie-in matrix linking main entries, spin-offs, and archival releases.
+            </p>
+          </div>
+          <a class="btn btn-primary" href="/beyond-creation">Open Campaign Hub</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="archives-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="archives-heading">Archives</h2>
+          <a class="section-link" href="/archives">Full Catalog →</a>
+        </div>
+        <div class="grid">
+          <a class="card" href="/archives/theholler"><h3>Archives: The Holler</h3><p>Cataloged volumes for the 84-book saga.</p></a>
+          <a class="card" href="/archives/universe-beyond"><h3>Archives: Universe Beyond</h3><p>Cataloged entries for the second saga.</p></a>
+          <a class="card" href="/archives/penitent-road"><h3>Archives: Penitent Road</h3><p>Cataloged entries for <em>Penitent Road</em>.</p></a>
+          <a class="card" href="/archives/children-of-the-compact"><h3>Archives: Children of the Compact</h3><p>Cataloged entries for <em>Children of the Compact</em>.</p></a>
+          <a class="card" href="/archives/beyond-creation"><h3>Archives: Beyond Creation</h3><p>Crossover tie-ins and anthologies.</p></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      H&amp;H Studios · universe.hollerandhellfire.net ·
+      <a href="https://hollerandhellfire.net/kiro">KIRO</a> ·
+      <a href="https://hollerandhellfire.net/records">H&amp;H Records</a> ·
+      <a href="https://hollerandhellfire.net/publishing">H&amp;H Publishing</a> ·
+      <a href="https://hollerandhellfire.net/nexus">The Nexus</a>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.querySelector('[data-spoiler-btn]');
+    btn?.addEventListener('click', () => {
+      const isFull = document.body.dataset.spoiler === 'false';
+      document.body.dataset.spoiler = isFull ? 'true' : 'false';
+      btn.setAttribute('aria-pressed', String(!isFull));
+      btn.textContent = isFull ? 'Spoiler Mode: Safe' : 'Spoiler Mode: Full Lore';
+    });
+  </script>
+</body>
+</html>
